@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REASON | Launch a coin that does something</title>
+<meta name="description" content="A Solana launchpad where every coin launches with a reason. Pick what the fees do. An engine does it every five minutes, on chain, with receipts.">
+<meta name="theme-color" content="#2A44D4">
+<link rel="icon" href="img/icon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-1376.webp" imagesrcset="img/hero-960.webp 960w, img/hero-1376.webp 1376w" imagesizes="(max-width: 760px) 200vw, 110vw">
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#start">Skip to the composer</a>
+
+<header class="nav" data-tone="cobalt">
+  <div class="nav__in">
+    <a class="wordmark" href="#top" aria-label="REASON home">REASON</a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#reasons">Reasons</a>
+      <a href="#how">How it works</a>
+      <a href="#rules">Rules</a>
+      <a href="#token">$REASON</a>
+    </nav>
+    <a class="btn btn--nav" href="#start" data-to-composer>Start a coin</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" data-tone="cobalt" aria-labelledby="hero-title">
+  <div class="dialwrap" id="dialwrap">
+    <div class="hero__stagebox" id="stagebox">
+      <div class="stage" id="stage">
+        <img class="stage__photo" src="img/hero-1376.webp"
+             srcset="img/hero-960.webp 960w, img/hero-1376.webp 1376w"
+             sizes="(max-width: 1080px) 180vw, 1100px" alt="A black rotary selector switch on a brushed steel plate with six ticks" width="1376" height="768" fetchpriority="high">
+        <div class="knob" id="knob" aria-hidden="true">
+          <img class="knob__l" src="img/knob-ring-640.webp" srcset="img/knob-ring-320.webp 320w, img/knob-ring-640.webp 640w" sizes="260px" alt="" draggable="false" width="640" height="640">
+          <div class="knob__turn" id="knobTurn"><img class="knob__l" src="img/knob-wings-640.webp" srcset="img/knob-wings-320.webp 320w, img/knob-wings-640.webp 640w" sizes="260px" alt="" draggable="false" width="640" height="640"></div>
+          <img class="knob__l" src="img/knob-cap-640.webp" srcset="img/knob-cap-320.webp 320w, img/knob-cap-640.webp 640w" sizes="260px" alt="" draggable="false" width="640" height="640">
+        </div>
+      </div>
+    </div>
+    <div class="dial-labels" id="dialLabels" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero__grid">
+    <div class="hero__left">
+      <h1 id="hero-title">Launch a coin that does something.</h1>
+      <p class="hero__sub">Pick what the fees do. An engine does it every five minutes, on chain, with receipts.</p>
+
+      <form class="composer" id="start" aria-labelledby="composer-title" autocomplete="off" novalidate>
+        <div class="composer__head">
+          <h2 id="composer-title">New coin</h2>
+          <span class="composer__note">Draft. Nothing is sent anywhere.</span>
+        </div>
+
+        <div class="composer__id">
+          <label class="drop" id="drop">
+            <input type="file" accept="image/*" id="file" class="vh">
+            <canvas id="avatar" width="256" height="256" aria-hidden="true"></canvas>
+            <span class="drop__empty" id="dropEmpty">
+              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>Image</span>
+            </span>
+            <span class="vh">Upload a coin image</span>
+          </label>
+          <label class="field">
+            <span class="field__label">Name</span>
+            <input id="name" type="text" maxlength="32" placeholder="Night Shift">
+          </label>
+          <label class="field field--ticker">
+            <span class="field__label">Ticker</span>
+            <span class="ticker"><span aria-hidden="true">$</span><input id="ticker" type="text" maxlength="10" placeholder="SHIFT" spellcheck="false" autocapitalize="characters"></span>
+          </label>
+        </div>
+
+        <div class="composer__pair">
+          <label class="field">
+            <span class="field__label">Reason</span>
+            <span class="select">
+              <select id="reasonSelect"></select>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </label>
+          <div class="field">
+            <div class="field__row">
+              <label class="field__label" for="share">Dev share</label>
+              <output class="num" id="shareOut" for="share">20%</output>
+            </div>
+            <input id="share" type="range" min="0" max="50" step="1" value="20" class="range">
+            <div class="split__legend"><span>Engine <b class="num" id="engPct">80%</b></span><span>You <b class="num" id="devPct">20%</b></span></div>
+          </div>
+        </div>
+
+        <div class="plan" aria-live="polite">
+          <p class="plan__text" id="planText"></p>
+          <p class="plan__ex" id="planEx"></p>
+          <button type="button" class="copy" id="copyPlan" aria-label="Copy this plan">
+            <svg class="copy__i copy__i--a" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3 10.5V4.5A1.5 1.5 0 0 1 4.5 3h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <svg class="copy__i copy__i--b" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+            <span class="copy__t">Copy</span>
+          </button>
+          <dl class="facts">
+            <div><dt>Runs a day</dt><dd class="num">288</dd></div>
+            <div><dt>Per run</dt><dd class="num" id="perRun">$0.83</dd></div>
+            <div><dt>After launch</dt><dd>Locked</dd></div>
+          </dl>
+        </div>
+
+        <button type="button" class="btn btn--launch" disabled>Launching opens soon</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section class="reasons" id="reasons" data-tone="cobalt" aria-labelledby="reasons-title">
+  <div class="wrap">
+    <div class="bento" id="bento">
+      <div class="bento__intro">
+        <h2 id="reasons-title">Six reasons. One per coin.</h2>
+        <p>Each one is an engine that runs on the coin's creator fees. You pick it before launch and it can't be changed after.</p>
+      </div>
+      <!-- cards rendered from js/reasons.js -->
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how" data-tone="paper" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="how__head">
+      <h2 id="how-title">How a launch works</h2>
+      <button class="playpause" id="playPause" type="button" aria-pressed="false">
+        <svg class="pp pp--pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2.5" width="2.6" height="9" rx="1" fill="currentColor"/><rect x="8.4" y="2.5" width="2.6" height="9" rx="1" fill="currentColor"/></svg>
+        <svg class="pp pp--play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.6v8.8a.6.6 0 0 0 .9.5l7-4.4a.6.6 0 0 0 0-1L4.9 2.1a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+        <span class="pp__t">Pause</span>
+      </button>
+    </div>
+
+    <div class="story">
+      <ol class="story__steps" id="steps">
+        <li><button type="button" data-step="0"><span class="story__n num">1</span><span class="story__body"><b>Set it up</b><span>Image, name, ticker, the reason and your share. Two minutes.</span></span><i class="story__bar"><i></i></i></button></li>
+        <li><button type="button" data-step="1"><span class="story__n num">2</span><span class="story__body"><b>Launch on pump.fun</b><span>The coin's creator fees are routed to its own engine, not to a wallet.</span></span><i class="story__bar"><i></i></i></button></li>
+        <li><button type="button" data-step="2"><span class="story__n num">3</span><span class="story__body"><b>The engine runs every 5 minutes</b><span>It claims the fees, keeps a gas reserve and does its one job.</span></span><i class="story__bar"><i></i></i></button></li>
+        <li><button type="button" data-step="3"><span class="story__n num">4</span><span class="story__body"><b>Every run posts a receipt</b><span>On the coin's page, with the transaction to check it.</span></span><i class="story__bar"><i></i></i></button></li>
+      </ol>
+
+      <div class="window" aria-live="off">
+        <div class="window__bar"><span class="window__title" id="winTitle">New coin</span><span class="window__reason" data-reason>Pays</span></div>
+        <div class="window__art"><img data-rimg-lg src="img/pays-800.webp" srcset="img/pays-480.webp 480w, img/pays-800.webp 800w" sizes="(max-width: 760px) 70vw, 300px" alt="" width="800" height="800" loading="lazy"></div>
+        <div class="window__body">
+          <!-- step 1 -->
+          <div class="scene is-on" data-scene="0">
+            <div class="coinrow">
+              <span class="av" data-av></span>
+              <div><b data-name>Your coin</b><span class="muted" data-tick>$TICKER</span></div>
+            </div>
+            <div class="pickrow">
+              <img data-rimg src="img/pays-480.webp" alt="" width="64" height="64">
+              <div><span class="muted">Reason</span><b data-reason>Pays</b></div>
+            </div>
+            <p class="saywhat" data-plan></p>
+            <div class="mini-split">
+              <div class="mini-split__bar"><i data-eng-bar></i></div>
+              <div class="mini-split__legend"><span>Engine <b class="num" data-eng>80%</b></span><span>You <b class="num" data-dev>20%</b></span></div>
+            </div>
+          </div>
+          <!-- step 2 -->
+          <div class="scene" data-scene="1">
+            <div class="coinrow">
+              <span class="av" data-av></span>
+              <div><b data-name>Your coin</b><span class="muted">on pump.fun</span></div>
+            </div>
+            <ul class="route">
+              <li><span>Creator fee recipient</span><b><span data-tick>$TICKER</span> engine vault</b></li>
+              <li><span>Reason</span><b><span data-reason>Pays</span>, locked</b></li>
+              <li><span>Split</span><b><span class="num" data-eng>80%</span> engine, <span class="num" data-dev>20%</span> you</b></li>
+            </ul>
+            <div class="lock" data-lock>
+              <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path class="lock__shackle" d="M7 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4.5" y="10" width="13" height="9" rx="2.4" fill="currentColor"/></svg>
+              <span>Locked at launch. No switch to turn it off.</span>
+            </div>
+          </div>
+          <!-- step 3 -->
+          <div class="scene" data-scene="2">
+            <div class="countdown">
+              <span class="muted">Next run in</span>
+              <span class="odo odo--lg" id="cd" aria-label="4 minutes 59 seconds"></span>
+            </div>
+            <ol class="checks" id="checks">
+              <li>Claim creator fees</li>
+              <li>Keep the gas reserve</li>
+              <li data-job>Pay every holder, pro rata</li>
+              <li>Post the receipt</li>
+            </ol>
+          </div>
+          <!-- step 4 -->
+          <div class="scene" data-scene="3">
+            <div class="receipt" id="receipt">
+              <div class="receipt__head">
+                <span class="av av--sm" data-av></span>
+                <b><span data-tick>$TICKER</span> run receipt</b>
+                <span class="muted receipt__ex">Example</span>
+              </div>
+              <dl class="kv kv--tight">
+                <div><dt>Run</dt><dd class="num">#1</dd></div>
+                <div><dt>Time</dt><dd class="num" data-now>12:00</dd></div>
+                <div><dt>Fees claimed</dt><dd class="num" data-run-claim>$1.04</dd></div>
+                <div><dt>Engine spent</dt><dd class="num" data-run-spend>$0.83</dd></div>
+                <div><dt>Job</dt><dd data-job-done>Paid holders in SOL</dd></div>
+                <div><dt>Transaction</dt><dd class="muted">Linked to Solscan after launch</dd></div>
+              </dl>
+              <span class="stamp" aria-hidden="true">Posted</span>
+            </div>
+            <p class="muted small">Figures use the example: $100K daily volume, 0.30% creator fee, 288 runs a day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="rules" id="rules" data-tone="paper" aria-labelledby="rules-title">
+  <div class="wrap">
+    <h2 id="rules-title" class="rules__title">Rules every engine follows</h2>
+    <ul class="rules__strip">
+      <li><span class="odo odo--xl" data-odo="1"></span><b>reason per coin, locked at launch</b><p>The dev picks one engine. It can't be swapped later.</p></li>
+      <li><span class="odo odo--xl" data-odo="5"></span><b>minutes between runs</b><p>Each run claims fees, does the job and posts a receipt.</p></li>
+      <li><span class="odo odo--xl" data-odo="0"></span><b>fees spent that weren't claimed</b><p>The engine only spends what it has claimed. A small gas reserve stays.</p></li>
+      <li><span class="odo odo--xl" data-odo="0"></span><b>switches the dev can flip after launch</b><p>No pause, no withdraw, no new reason. The split is public.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- BOARD -->
+<section class="board" id="board" data-tone="paper" aria-labelledby="board-title">
+  <div class="wrap board__grid">
+    <div class="panel board__list">
+      <div class="panel__head">
+        <h2 id="board-title">Launch board</h2>
+        <div class="tabs" role="tablist" aria-label="Filter by reason" id="boardTabs"></div>
+      </div>
+      <div class="table" role="table" aria-label="Launched coins">
+        <div class="table__row table__row--head" role="row">
+          <span role="columnheader">Coin</span><span role="columnheader">Reason</span><span role="columnheader">Last receipt</span><span role="columnheader">Runs</span>
+        </div>
+        <div class="empty" role="row"><div role="cell">
+          <p class="empty__t" id="emptyT">First launches open soon.</p>
+          <p class="muted">Coins will show here with their reason and their last receipt.</p>
+        </div></div>
+      </div>
+    </div>
+
+    <aside class="panel token" id="token" aria-labelledby="token-title">
+      <h2 id="token-title">$REASON</h2>
+      <p class="muted">The platform's own coin.</p>
+      <dl class="kv">
+        <div><dt>Status</dt><dd>Launching on pump.fun</dd></div>
+        <div><dt>Contract address</dt><dd class="muted">Appears here at launch</dd></div>
+      </dl>
+      <div class="token__btns">
+        <button type="button" class="btn btn--ghost" disabled>Copy</button>
+        <button type="button" class="btn btn--ghost" disabled>Solscan</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" data-tone="paper" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta__card">
+      <div class="cta__txt">
+        <h2 id="cta-title">Every coin needs a reason. Pick yours.</h2>
+        <a class="btn btn--white" href="#start" data-to-composer>Start a coin</a>
+      </div>
+      <img class="cta__dial" src="img/dial-crop-800.webp" srcset="img/dial-crop-560.webp 560w, img/dial-crop-800.webp 800w" sizes="(max-width: 760px) 92vw, 560px" alt="The REASON dial, set to Pays" width="800" height="640" loading="lazy">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" data-tone="paper">
+  <div class="wrap foot__in">
+    <span class="wordmark wordmark--sm">REASON</span>
+    <span class="muted">A Solana launchpad. Nothing is live yet.</span>
+  </div>
+</footer>
+</body>
+</html>
