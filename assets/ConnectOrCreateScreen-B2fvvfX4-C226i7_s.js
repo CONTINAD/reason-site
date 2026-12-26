@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BSH7i1dO.js";import{m as t}from"./user-D5xiIl3N-DLGwaUs6.js";import{n,t as r}from"./CustomLandingScreenView-C5YzNM3a-BvoqEjia.js";var i=e(),a={component:()=>{let e=t();return e.loginMethodsAndOrder&&e.loginMethodsAndOrder.primary.length>0?i.jsx(r,{connectOnly:!0}):i.jsx(n,{connectOnly:!0})}};export{a as ConnectOrCreateScreen,a as default};

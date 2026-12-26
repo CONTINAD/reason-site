@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BSH7i1dO.js";import{t}from"./wallet-C6MbY1zC.js";import{m as n,o as r,t as i}from"./useActiveWallet-UafisdPg-Cieu8oBS.js";var a=e(),o=({onClick:e,text:o})=>a.jsxs(n,{onClick:e,children:[a.jsx(r,{children:a.jsx(t,{})}),a.jsx(i,{children:o})]});export{o as t};
